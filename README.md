@@ -11,6 +11,8 @@ CampusFlow is a responsive student dashboard for tracking course projects, progr
 
 Tailwind is compiled locally through Vite. The page does not load Tailwind from a CDN.
 
+For class-name completion in Visual Studio Code, install the **Tailwind CSS IntelliSense** extension (`bradlc.vscode-tailwindcss`).
+
 ## Getting started
 
 Install dependencies and start the development server:
