@@ -47,15 +47,21 @@ export function initializeProjectFilters(
       const filter = button.dataset.filter;
       if (!isProjectFilter(filter)) return;
 
-      buttons.forEach((item) => {
-        const isSelected = item === button;
-        item.setAttribute("aria-pressed", String(isSelected));
-        item.classList.toggle("bg-slate-100", isSelected);
-        item.classList.toggle("text-slate-900", isSelected);
-        item.classList.toggle("text-slate-500", !isSelected);
-      });
-
+      setProjectFilterButtons(buttons, filter);
       onSelect(filter);
     });
+  });
+}
+
+export function setProjectFilterButtons(
+  buttons: NodeListOf<HTMLButtonElement>,
+  filter: ProjectFilter,
+): void {
+  buttons.forEach((button) => {
+    const isSelected = button.dataset.filter === filter;
+    button.setAttribute("aria-pressed", String(isSelected));
+    button.classList.toggle("bg-slate-100", isSelected);
+    button.classList.toggle("text-slate-900", isSelected);
+    button.classList.toggle("text-slate-500", !isSelected);
   });
 }
