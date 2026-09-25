@@ -7,6 +7,7 @@ import {
 } from "./app";
 import { initialDeadlines, initialProjects } from "./data";
 import { renderDeadlines, renderProjects } from "./render";
+import { readLocalProjects, saveLocalProjects } from "./storage";
 import { isCategory, validateProject, type ProjectFormValues } from "./validation";
 import type { Project } from "./types";
 
@@ -57,7 +58,8 @@ const projectFormFields: (keyof ProjectFormValues)[] = [
   "progress",
 ];
 let selectedFilter: ProjectFilter = "all";
-let projects = [...initialProjects];
+let localProjects = readLocalProjects();
+let projects = [...initialProjects, ...localProjects];
 
 function drawProjects(): void {
   renderProjects(filterProjects(projects, selectedFilter), projectGridElement);
@@ -108,7 +110,8 @@ projectForm.addEventListener("submit", (event) => {
     progress,
   };
 
-  projects = [...projects, newProject];
+  localProjects = [...localProjects, newProject];
+  projects = [...initialProjects, ...localProjects];
   selectedFilter = "all";
   setProjectFilterButtons(filterButtons, selectedFilter);
   drawProjects();
@@ -117,7 +120,10 @@ projectForm.addEventListener("submit", (event) => {
     fieldErrors[field].textContent = "";
     formFields[field].removeAttribute("aria-invalid");
   });
-  formStatus.textContent = "Project added.";
+  const saved = saveLocalProjects(localProjects);
+  formStatus.textContent = saved
+    ? "Project added and saved."
+    : "Project added, but browser storage is unavailable.";
 });
 
 drawProjects();
