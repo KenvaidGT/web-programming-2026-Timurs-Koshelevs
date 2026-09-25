@@ -17,4 +17,5 @@ export interface Deadline {
   course: string;
   dueDate: string;
   time: string;
+  dueLabel: string;
 }

@@ -36,17 +36,20 @@ export const initialDeadlines: Deadline[] = [
     course: "Web Programming",
     dueDate: "2026-09-18",
     time: "23:59",
+    dueLabel: "2 days",
   },
   {
     title: "Portfolio checkpoint",
     course: "Web Programming",
     dueDate: "2026-09-21",
     time: "18:00",
+    dueLabel: "5 days",
   },
   {
     title: "Weather Dashboard",
     course: "Web Programming",
     dueDate: "2026-09-28",
     time: "23:59",
+    dueLabel: "12 days",
   },
 ];
