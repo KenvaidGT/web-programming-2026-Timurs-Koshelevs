@@ -1,4 +1,4 @@
-import type { Category, Deadline, Project, ProjectStatus } from "./types";
+import type { Category, CurrentWeather, Deadline, LoadState, Project, ProjectStatus } from "./types";
 
 export const categoryColors: Record<Category, string> = {
   Frontend: "bg-violet-50 text-violet-700",
@@ -102,15 +102,43 @@ function createProjectCard(project: Project): HTMLElement {
   return card;
 }
 
+function renderStateMessage(message: string, role: "status" | "alert"): HTMLElement {
+  const element = createTextElement("p", message, "rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-500 md:col-span-2 lg:col-span-3");
+  element.setAttribute("role", role);
+  return element;
+}
+
+function renderRetry(message: string, retry: () => void): HTMLElement {
+  const wrapper = document.createElement("div");
+  wrapper.className = "grid justify-items-center gap-3 rounded-2xl border border-red-200 bg-red-50 p-6 text-center md:col-span-2 lg:col-span-3";
+  const text = createTextElement("p", message, "m-0 text-sm text-red-800");
+  text.setAttribute("role", "alert");
+  const button = createTextElement("button", "Try again", "rounded-xl bg-violet-600 px-4 py-2 text-sm font-bold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-700");
+  button.type = "button";
+  button.addEventListener("click", retry);
+  wrapper.append(text, button);
+  return wrapper;
+}
+
 export function renderProjects(
-  projects: readonly Project[],
+  state: LoadState<readonly Project[]>,
   container: HTMLElement,
+  filter: ProjectStatus | "all",
+  retry: () => void,
 ): void {
-  const cards = projects.map(createProjectCard);
+  if (state.status === "loading") {
+    container.replaceChildren(renderStateMessage("Loading projects…", "status"));
+    return;
+  }
+  if (state.status === "error") {
+    container.replaceChildren(renderRetry(state.message, retry));
+    return;
+  }
+  const cards = state.data.filter((project) => filter === "all" || project.status === filter).map(createProjectCard);
   if (cards.length === 0) {
     const emptyState = createTextElement(
       "p",
-      "No projects match this filter.",
+      state.data.length === 0 ? "No projects available." : "No projects match this filter.",
       "rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-500 md:col-span-2 lg:col-span-3",
     );
     container.replaceChildren(emptyState);
@@ -150,8 +178,23 @@ function createDeadlineItem(deadline: Deadline): HTMLElement {
 }
 
 export function renderDeadlines(
-  deadlines: readonly Deadline[],
+  state: LoadState<readonly Deadline[]>,
   container: HTMLElement,
+  retry: () => void,
 ): void {
-  container.replaceChildren(...deadlines.map(createDeadlineItem));
+  if (state.status === "loading") {
+    container.replaceChildren(renderStateMessage("Loading deadlines…", "status"));
+  } else if (state.status === "error") {
+    container.replaceChildren(renderRetry(state.message, retry));
+  } else if (state.data.length === 0) {
+    container.replaceChildren(renderStateMessage("No upcoming deadlines.", "status"));
+  } else {
+    container.replaceChildren(...state.data.map(createDeadlineItem));
+  }
+}
+
+export function renderWeather(state: LoadState<CurrentWeather>, container: HTMLElement): void {
+  if (state.status === "loading") container.textContent = "…";
+  else if (state.status === "error") container.textContent = "Weather unavailable";
+  else container.textContent = `${Math.round(state.data.temperature)}°C · ${Math.round(state.data.windSpeed)} km/h wind`;
 }
