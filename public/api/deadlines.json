@@ -1,0 +1,5 @@
+[
+  { "title": "Tailwind migration", "course": "Web Programming", "dueDate": "2027-01-18", "time": "23:59", "dueLabel": "43 days" },
+  { "title": "Portfolio checkpoint", "course": "Web Programming", "dueDate": "2027-01-21", "time": "18:00", "dueLabel": "46 days" },
+  { "title": "Weather Dashboard", "course": "Web Programming", "dueDate": "2027-01-28", "time": "23:59", "dueLabel": "53 days" }
+]
