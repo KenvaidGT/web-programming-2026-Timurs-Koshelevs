@@ -2,7 +2,15 @@ import { isDeadline, isProject } from "./guards";
 import type { CurrentWeather, Deadline, Project } from "./types";
 
 async function getJson(url: string): Promise<unknown> {
-  const response = await fetch(url);
+  let response: Response;
+  try {
+    response = await fetch(url, { signal: AbortSignal.timeout(8000) });
+  } catch (error: unknown) {
+    if (error instanceof DOMException && error.name === "TimeoutError") {
+      throw new Error("The request timed out after 8 seconds.");
+    }
+    throw error;
+  }
   if (!response.ok) throw new Error(`Request failed with status ${response.status}.`);
   try {
     const data: unknown = await response.json();
