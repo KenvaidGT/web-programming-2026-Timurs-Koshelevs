@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  background: #f5f7fb;
+  color: #172033;
+  font-family: var(--font-sans);
+  line-height: 1.5;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+progress {
+  appearance: none;
+  border: 0;
+}
+
+progress::-webkit-progress-bar {
+  border-radius: 9999px;
+  background-color: #e2e8f0;
+}
+
+progress::-webkit-progress-value {
+  border-radius: 9999px;
+  background-color: var(--progress-color);
+}
+
+progress::-moz-progress-bar {
+  border-radius: 9999px;
+  background-color: var(--progress-color);
+}
+
+.progress-violet { --progress-color: #7c3aed; }
+.progress-blue { --progress-color: #3b82f6; }
+.progress-emerald { --progress-color: #059669; }
+.progress-amber { --progress-color: #f59e0b; }
