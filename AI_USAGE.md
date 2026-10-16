@@ -44,6 +44,22 @@ The student should complete `REFLECTION.md` independently, as required by the as
 - The timeout is set to eight seconds. Network blocking and malformed remote JSON were not manually exercised in DevTools.
 - No personal reflection has been written; `REFLECTION.md` remains the student's work.
 
+## Week 4 — React and typed components
+
+### Tasks that used AI
+
+- Migrated the existing dashboard interface from static HTML and imperative DOM rendering to React and TypeScript components.
+- Added typed props for data components, independent loading/error/empty states, deadline sorting, a local project filter, and mobile menu state.
+- Configured the Vite React plugin, TypeScript JSX mode, and Oxlint with React and accessibility rules.
+- Updated project documentation.
+
+### Review and verification
+
+- Confirmed `src/types.ts`, `src/guards.ts`, and `src/api.ts` were carried over unchanged from Week 3.
+- `npm run build` and `npm run lint` passed.
+- Browser review confirmed the API cards, weather, the Done filter, and the mobile menu. Malformed/blocked API states were not re-exercised in DevTools during this week.
+- No `useEffect`, direct DOM querying, or unsafe HTML injection is used by the React UI. No personal reflection has been written.
+
 ## Week 2 — TypeScript and data-driven dashboard
 
 ### Tasks that used AI
