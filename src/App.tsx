@@ -1,5 +1,6 @@
-import { useState } from "react";
 import type { CurrentWeather, Deadline, LoadState, Project } from "./types";
+import { isProjectList } from "./guards";
+import { useLocalStorage } from "./hooks/useLocalStorage";
 import DeadlineSection from "./components/DeadlineSection";
 import Footer from "./components/Footer";
 import Header from "./components/Header";
@@ -18,13 +19,15 @@ export interface AppProps {
   onRetryDeadlines: () => void;
 }
 
+const STORAGE_KEY = "campusflow.week05.localProjects";
+
 export function withLocalProjects(state: LoadState<Project[]>, local: Project[]): LoadState<Project[]> {
   if (state.status !== "success") return state;
   return { status: "success", data: [...state.data, ...local] };
 }
 
 export default function App({ projects, deadlines, weather, onRetryProjects, onRetryDeadlines }: AppProps) {
-  const [localProjects, setLocalProjects] = useState<Project[]>([]);
+  const [localProjects, setLocalProjects] = useLocalStorage<Project[]>(STORAGE_KEY, [], isProjectList);
   const combinedProjects = withLocalProjects(projects, localProjects);
   const activeCount = combinedProjects.status === "loading"
     ? "…"
