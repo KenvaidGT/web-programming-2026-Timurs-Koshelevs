@@ -8,6 +8,7 @@ CampusFlow is a responsive student dashboard for tracking course projects, progr
 - Vite 8
 - Tailwind CSS 4 with the official Vite plugin
 - JSON endpoints served from `public/api/` and Open-Meteo current weather
+- Browser `localStorage` accessed through the custom `useLocalStorage<T>` hook
 
 Tailwind CSS is compiled locally through Vite; the page does not load Tailwind from a CDN. For class-name completion in Visual Studio Code, install the **Tailwind CSS IntelliSense** extension (`bradlc.vscode-tailwindcss`).
 
@@ -33,11 +34,13 @@ npm run preview
 - Accessible mobile navigation and keyboard focus styles.
 - Project cards generated from typed data, with All, Active, and Done filters.
 - Upcoming deadlines generated from typed data.
-- Week 2 and 3 introduced a validated project form and guarded `localStorage`; Week 4 removes the form and persistence layer as required, before they return in the state assignment.
+- Controlled Add a project form with inline validation, a 200-character description limit and live counter.
+- Newly added projects are kept in App state and persisted under `campusflow.week05.localProjects` through `useLocalStorage<T>`.
+- Invalid saved project data is rejected by a type guard; unavailable browser storage falls back safely.
 - Projects and deadlines load independently from `/api/projects.json` and `/api/deadlines.json`, with loading, error/retry, and empty states.
 - API responses are validated with type guards before use; all network requests are contained in `src/api.ts` and use an eight-second timeout.
 - Current Riga temperature and wind are loaded from Open-Meteo. If weather is unavailable, project and deadline data remain usable.
-- The React interface uses one typed component per file, props for API data, and local state only for the mobile menu and project filter. Week 4 intentionally omits the project form; it returns with the state assignment.
+- The React interface uses typed components and props for API data, with local state for the menu, project filter, form fields and user-created projects.
 
 ## Project structure
 
@@ -47,12 +50,15 @@ npm run preview
 ├── src/
 │   ├── App.tsx         # Dashboard composition and typed data props
 │   ├── api.ts          # Typed JSON and Open-Meteo requests
+│   ├── categories.ts   # Typed project category options
 │   ├── guards.ts       # Runtime validation for API data
+│   ├── hooks/
+│   │   └── useLocalStorage.ts # Validated persistence hook
 │   ├── main.tsx        # API loading and React root setup
 │   ├── index.css       # Tailwind import and small global defaults
 │   ├── project-filter.ts # Local filter union type
 │   ├── types.ts        # Shared domain types
-│   ├── validation.ts   # Shared category validation used by API guards
+│   ├── validation.ts   # Pure project form validation
 │   └── components/     # Header, cards, sections, and state components
 ├── public/api/
 │   ├── projects.json   # Project API response

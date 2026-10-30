@@ -60,6 +60,23 @@ The student should complete `REFLECTION.md` independently, as required by the as
 - Browser review confirmed the API cards, weather, the Done filter, and the mobile menu. Malformed/blocked API states were not re-exercised in DevTools during this week.
 - No `useEffect`, direct DOM querying, or unsafe HTML injection is used by the React UI. No personal reflection has been written.
 
+## Week 5 — React state and project form
+
+### Tasks that used AI
+
+- Added a controlled Add a project form and a standalone pure validation module, including a 200-character description limit and live counter.
+- Lifted user-created projects into `App` so the project list and active-project count share the same state.
+- Added a generic `useLocalStorage<T>` hook with runtime validation and safe fallback behavior.
+- Updated the README and AI usage record.
+
+### Review and verification
+
+- `npm run build` and `npm run lint` passed.
+- Browser checks showed all five field errors for an empty submission, added a valid project, confirmed the fields reset, and confirmed the project remained after reload.
+- Confirmed malformed Week 5 storage falls back to the API projects, then removed the Week 5 test key; the prior Week 2 storage entry was left intact.
+- `src/types.ts` and `src/api.ts` remain unchanged from Week 4. `localStorage` calls are confined to `src/hooks/useLocalStorage.ts`; no `useEffect`, uncontrolled form access, or in-place state mutation is used.
+- Progress 100, the 201-character counter boundary, and hostile text rendering were not manually exercised. No personal reflection has been written.
+
 ## Week 2 — TypeScript and data-driven dashboard
 
 ### Tasks that used AI
