@@ -1,5 +1,6 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
+import { BrowserRouter } from "react-router";
 import "./index.css";
 import App from "./App";
 import { fetchDeadlines, fetchProjects, fetchWeather } from "./api";
@@ -14,7 +15,7 @@ let deadlines: LoadState<Deadline[]> = { status: "loading" };
 let weather: LoadState<CurrentWeather> = { status: "loading" };
 
 function render(): void {
-  root.render(<StrictMode><App projects={projects} deadlines={deadlines} weather={weather} onRetryProjects={() => void loadProjects()} onRetryDeadlines={() => void loadDeadlines()} /></StrictMode>);
+  root.render(<StrictMode><BrowserRouter><App projects={projects} deadlines={deadlines} weather={weather} onRetryProjects={() => void loadProjects()} onRetryDeadlines={() => void loadDeadlines()} /></BrowserRouter></StrictMode>);
 }
 
 function errorMessage(error: unknown): string {
