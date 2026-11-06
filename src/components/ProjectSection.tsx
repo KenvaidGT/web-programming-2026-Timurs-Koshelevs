@@ -1,4 +1,5 @@
 import { useState } from "react";
+import type { ProjectFilter } from "../project-filter";
 import type { LoadState, Project } from "../types";
 import AddProjectForm from "./AddProjectForm";
 import ProjectFilters from "./ProjectFilters";
@@ -12,7 +13,7 @@ export interface ProjectSectionProps {
 }
 
 export default function ProjectSection({ projects, onRetry, onAdd }: ProjectSectionProps) {
-  const [filter, setFilter] = useState<"all" | "active" | "done">("all");
+  const [filter, setFilter] = useState<ProjectFilter>("all");
   function handleAdd(project: Project): void {
     onAdd(project);
     setFilter("all");
