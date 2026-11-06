@@ -1,10 +1,11 @@
 # CampusFlow
 
-CampusFlow is a responsive student dashboard for tracking course projects, progress, upcoming deadlines, and learning resources. The project is developed incrementally across the semester: Week 1 introduced Tailwind CSS, Week 2 added TypeScript and data-driven rendering, Week 3 connected validated JSON APIs, and Week 4 migrated the interface to typed React components.
+CampusFlow is a responsive student dashboard for tracking course projects, progress, upcoming deadlines, and learning resources. The project is developed incrementally across the semester: Week 1 introduced Tailwind CSS, Week 2 added TypeScript and data-driven rendering, Week 3 connected validated JSON APIs, Week 4 migrated the interface to typed React components, Week 5 added state and validated local persistence, and Week 6 introduced client-side routing.
 
 ## Technologies
 
 - React and TypeScript (strict mode)
+- React Router for client-side navigation
 - Vite 8
 - Tailwind CSS 4 with the official Vite plugin
 - JSON endpoints served from `public/api/` and Open-Meteo current weather
@@ -31,11 +32,13 @@ npm run preview
 ## Features
 
 - Responsive dashboard with course progress and statistics.
+- Dashboard, projects, project details, deadlines, and not-found pages with a shared header and footer.
+- Project detail pages use the project id in the URL; browser navigation preserves the project status filter in the query string.
 - Accessible mobile navigation and keyboard focus styles.
 - Project cards generated from typed data, with All, Active, and Done filters.
 - Upcoming deadlines generated from typed data.
 - Controlled Add a project form with inline validation, a 200-character description limit and live counter.
-- Newly added projects are kept in App state and persisted under `campusflow.week05.localProjects` through `useLocalStorage<T>`.
+- Newly added projects are kept in App state and persisted under `campusflow.week06.localProjects` through `useLocalStorage<T>`.
 - Invalid saved project data is rejected by a type guard; unavailable browser storage falls back safely.
 - Projects and deadlines load independently from `/api/projects.json` and `/api/deadlines.json`, with loading, error/retry, and empty states.
 - API responses are validated with type guards before use; all network requests are contained in `src/api.ts` and use an eight-second timeout.
@@ -48,18 +51,19 @@ npm run preview
 .
 ├── index.html          # Dashboard markup and Tailwind utility classes
 ├── src/
-│   ├── App.tsx         # Dashboard composition and typed data props
+│   ├── App.tsx         # Route definitions and typed data props
 │   ├── api.ts          # Typed JSON and Open-Meteo requests
 │   ├── categories.ts   # Typed project category options
 │   ├── guards.ts       # Runtime validation for API data
 │   ├── hooks/
 │   │   └── useLocalStorage.ts # Validated persistence hook
-│   ├── main.tsx        # API loading and React root setup
+│   ├── main.tsx        # API loading, router, and React root setup
 │   ├── index.css       # Tailwind import and small global defaults
 │   ├── project-filter.ts # Local filter union type
 │   ├── types.ts        # Shared domain types
 │   ├── validation.ts   # Pure project form validation
-│   └── components/     # Header, cards, sections, and state components
+│   ├── components/     # Shared layout, navigation, cards, and sections
+│   ├── pages/          # Dashboard, project, deadline, and 404 pages
 ├── public/api/
 │   ├── projects.json   # Project API response
 │   └── deadlines.json  # Deadline API response
