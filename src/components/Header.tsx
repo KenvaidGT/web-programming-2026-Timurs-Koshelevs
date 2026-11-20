@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link, NavLink } from "react-router";
 
 export interface HeaderProps {
@@ -9,18 +9,10 @@ export interface HeaderProps {
 
 export default function Header({ userName, userInitials, course }: HeaderProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  useEffect(() => {
-    if (!isMenuOpen) return;
-    function handleKey(event: KeyboardEvent): void {
-      if (event.key === "Escape") setIsMenuOpen(false);
-    }
-    window.addEventListener("keydown", handleKey);
-    return () => window.removeEventListener("keydown", handleKey);
-  }, [isMenuOpen]);
   const closeMenu = (): void => setIsMenuOpen(false);
   const navLink = "rounded-xl px-3 py-2 text-sm font-semibold";
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-200/90 bg-white/90 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b border-slate-200/90 bg-white/90 backdrop-blur-xl" onKeyDown={(event) => { if (event.key === "Escape") closeMenu(); }}>
       <div className="mx-auto flex min-h-[72px] w-[min(100%-2.5rem,1180px)] items-center gap-7">
         <Link className="inline-flex items-center gap-2.5 font-extrabold tracking-tight" to="/" onClick={closeMenu}><span className="grid size-[38px] place-items-center rounded-xl bg-gradient-to-br from-violet-600 to-violet-400 text-[13px] text-white shadow-lg shadow-violet-500/30">CF</span><span>CampusFlow</span></Link>
         <button className="ml-auto grid size-[42px] place-content-center rounded-xl text-slate-900 transition hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600 lg:hidden" type="button" aria-label="Toggle navigation" aria-controls="mainNav" aria-expanded={isMenuOpen} onClick={() => setIsMenuOpen((open) => !open)}><span className="my-[3px] block h-0.5 w-5 rounded-full bg-current" /><span className="my-[3px] block h-0.5 w-5 rounded-full bg-current" /><span className="my-[3px] block h-0.5 w-5 rounded-full bg-current" /></button>
