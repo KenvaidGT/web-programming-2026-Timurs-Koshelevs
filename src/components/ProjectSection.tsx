@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useSearchParams } from "react-router";
+import type { ProjectFilter } from "../project-filter";
 import type { LoadState, Project } from "../types";
 import AddProjectForm from "./AddProjectForm";
 import ProjectFilters from "./ProjectFilters";
@@ -12,7 +13,15 @@ export interface ProjectSectionProps {
 }
 
 export default function ProjectSection({ projects, onRetry, onAdd }: ProjectSectionProps) {
-  const [filter, setFilter] = useState<"all" | "active" | "done">("all");
+  const [searchParams, setSearchParams] = useSearchParams();
+  const requestedFilter = searchParams.get("status");
+  const filter: ProjectFilter = requestedFilter === "active" || requestedFilter === "done" ? requestedFilter : "all";
+  function setFilter(nextFilter: ProjectFilter): void {
+    const nextParams = new URLSearchParams(searchParams);
+    if (nextFilter === "all") nextParams.delete("status");
+    else nextParams.set("status", nextFilter);
+    setSearchParams(nextParams);
+  }
   function handleAdd(project: Project): void {
     onAdd(project);
     setFilter("all");

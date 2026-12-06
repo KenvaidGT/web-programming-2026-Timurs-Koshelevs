@@ -98,3 +98,19 @@ The student should complete `REFLECTION.md` independently, as required by the as
 - Browser checks covered inline validation, rendering an HTML-looking title as literal text, adding a project, and persistence after reload.
 - The storage type guard and `try/catch` fallback were reviewed for malformed or unavailable storage. The DevTools malformed-value interaction was not completed after the browser session reset.
 - No personal reflection has been written; `REFLECTION.md` remains for the student.
+
+## Week 6 — Client-side routing
+
+### Tasks that used AI
+
+- Added React Router with a shared layout and routes for the dashboard, projects, project details, deadlines, and unknown paths.
+- Split the route content into page components and used URL parameters for project details.
+- Added the required deadline fixtures and kept user-created projects under the Week 6 storage key.
+- Added a project filter encoded in the URL query string and updated the README.
+
+### Review and verification
+
+- `npm run build` and `npm run lint` passed.
+- Browser review confirmed direct project and deadline URLs, the `Done` query filter, project detail navigation and browser Back, an unknown project id, a 404 path, mobile menu navigation, and a direct deadline-page refresh.
+- Confirmed `src/types.ts`, `src/api.ts`, and `src/guards.ts` were unchanged. No `useEffect`, imperative DOM access, unsafe HTML, explicit `any`, or type assertions were added.
+- No personal reflection has been written; `REFLECTION.md` remains the student's work.
