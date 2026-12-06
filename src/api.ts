@@ -1,10 +1,10 @@
 import { isDeadline, isProject } from "./guards";
 import type { CurrentWeather, Deadline, Project } from "./types";
 
-async function getJson(url: string): Promise<unknown> {
+async function getJson(url: string, signal: AbortSignal): Promise<unknown> {
   let response: Response;
   try {
-    response = await fetch(url, { signal: AbortSignal.timeout(8000) });
+    response = await fetch(url, { signal: AbortSignal.any([signal, AbortSignal.timeout(8000)]) });
   } catch (error: unknown) {
     if (error instanceof DOMException && error.name === "TimeoutError") {
       throw new Error("The request timed out after 8 seconds.");
@@ -21,24 +21,24 @@ async function getJson(url: string): Promise<unknown> {
   }
 }
 
-export async function fetchProjects(): Promise<Project[]> {
-  const data = await getJson("/api/projects.json");
+export async function fetchProjects(signal: AbortSignal): Promise<Project[]> {
+  const data = await getJson("/api/projects.json", signal);
   if (!Array.isArray(data) || !data.every(isProject)) {
     throw new Error("Projects came back in an unexpected format.");
   }
   return data;
 }
 
-export async function fetchDeadlines(): Promise<Deadline[]> {
-  const data = await getJson("/api/deadlines.json");
+export async function fetchDeadlines(signal: AbortSignal): Promise<Deadline[]> {
+  const data = await getJson("/api/deadlines.json", signal);
   if (!Array.isArray(data) || !data.every(isDeadline)) {
     throw new Error("Deadlines came back in an unexpected format.");
   }
   return data;
 }
 
-export async function fetchWeather(): Promise<CurrentWeather> {
-  const data = await getJson("https://api.open-meteo.com/v1/forecast?latitude=56.95&longitude=24.11&current=temperature_2m,wind_speed_10m,weather_code&timezone=Europe%2FRiga");
+export async function fetchWeather(signal: AbortSignal): Promise<CurrentWeather> {
+  const data = await getJson("https://api.open-meteo.com/v1/forecast?latitude=56.95&longitude=24.11&current=temperature_2m,wind_speed_10m,weather_code&timezone=Europe%2FRiga", signal);
   if (typeof data !== "object" || data === null || !("current" in data)) {
     throw new Error("Weather data came back in an unexpected format.");
   }

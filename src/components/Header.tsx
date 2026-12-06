@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, NavLink } from "react-router";
 
 export interface HeaderProps {
@@ -9,6 +9,14 @@ export interface HeaderProps {
 
 export default function Header({ userName, userInitials, course }: HeaderProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  useEffect(() => {
+    if (!isMenuOpen) return;
+    function handleKey(event: KeyboardEvent): void {
+      if (event.key === "Escape") setIsMenuOpen(false);
+    }
+    window.addEventListener("keydown", handleKey);
+    return () => window.removeEventListener("keydown", handleKey);
+  }, [isMenuOpen]);
   const closeMenu = (): void => setIsMenuOpen(false);
   const navLink = "rounded-xl px-3 py-2 text-sm font-semibold";
   return (

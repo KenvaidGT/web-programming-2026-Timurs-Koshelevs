@@ -114,3 +114,20 @@ The student should complete `REFLECTION.md` independently, as required by the as
 - Browser review confirmed direct project and deadline URLs, the `Done` query filter, project detail navigation and browser Back, an unknown project id, a 404 path, mobile menu navigation, and a direct deadline-page refresh.
 - Confirmed `src/types.ts`, `src/api.ts`, and `src/guards.ts` were unchanged. No `useEffect`, imperative DOM access, unsafe HTML, explicit `any`, or type assertions were added.
 - No personal reflection has been written; `REFLECTION.md` remains the student's work.
+
+## Week 7 — React-owned data loading
+
+### Tasks that used AI
+
+- Updated the API functions to accept cancellation signals while retaining the eight-second request timeout.
+- Added `useFetch<T>` with loading, success, error, retry, and AbortController cleanup states.
+- Moved project and deadline loading into `App`, weather loading into `WeatherCard`, and reduced `main.tsx` to one root render.
+- Added route scroll-to-top behavior and the optional Escape key behavior for the mobile menu.
+- Updated the Week 7 package name, local storage key, and project documentation.
+
+### Review and verification
+
+- `npm run build` and `npm run lint` passed.
+- Confirmed `main.tsx` has one `root.render`, no API import, and no data state. The only `useEffect` calls are in `useFetch`, `Layout`, and the optional menu behavior in `Header`.
+- Confirmed `src/types.ts` and `src/guards.ts` remain unchanged; `localStorage` remains confined to `useLocalStorage`.
+- No personal reflection has been written; `REFLECTION.md` remains the student's work.

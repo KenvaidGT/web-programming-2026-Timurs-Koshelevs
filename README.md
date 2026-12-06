@@ -1,11 +1,12 @@
 # CampusFlow
 
-CampusFlow is a responsive student dashboard for tracking course projects, progress, upcoming deadlines, and learning resources. The project is developed incrementally across the semester: Week 1 introduced Tailwind CSS, Week 2 added TypeScript and data-driven rendering, Week 3 connected validated JSON APIs, Week 4 migrated the interface to typed React components, Week 5 added state and validated local persistence, and Week 6 introduced client-side routing.
+CampusFlow is a responsive student dashboard for tracking course projects, progress, upcoming deadlines, and learning resources. The project is developed incrementally across the semester: Week 1 introduced Tailwind CSS, Week 2 added TypeScript and data-driven rendering, Week 3 connected validated JSON APIs, Week 4 migrated the interface to typed React components, Week 5 added state and validated local persistence, Week 6 introduced client-side routing, and Week 7 moved cancellable data loading into React.
 
 ## Technologies
 
 - React and TypeScript (strict mode)
 - React Router for client-side navigation
+- A reusable `useFetch<T>` hook for component-owned, cancellable API requests
 - Vite 8
 - Tailwind CSS 4 with the official Vite plugin
 - JSON endpoints served from `public/api/` and Open-Meteo current weather
@@ -38,9 +39,9 @@ npm run preview
 - Project cards generated from typed data, with All, Active, and Done filters.
 - Upcoming deadlines generated from typed data.
 - Controlled Add a project form with inline validation, a 200-character description limit and live counter.
-- Newly added projects are kept in App state and persisted under `campusflow.week06.localProjects` through `useLocalStorage<T>`.
+- Newly added projects are kept in App state and persisted under `campusflow.week07.localProjects` through `useLocalStorage<T>`.
 - Invalid saved project data is rejected by a type guard; unavailable browser storage falls back safely.
-- Projects and deadlines load independently from `/api/projects.json` and `/api/deadlines.json`, with loading, error/retry, and empty states.
+- Projects and deadlines load independently from `/api/projects.json` and `/api/deadlines.json` through `useFetch<T>`, with loading, error/retry, and empty states. Weather loads while the dashboard is open.
 - API responses are validated with type guards before use; all network requests are contained in `src/api.ts` and use an eight-second timeout.
 - Current Riga temperature and wind are loaded from Open-Meteo. If weather is unavailable, project and deadline data remain usable.
 - The React interface uses typed components and props for API data, with local state for the menu, project filter, form fields and user-created projects.
