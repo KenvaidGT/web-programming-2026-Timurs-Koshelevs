@@ -1,6 +1,6 @@
 # CampusFlow
 
-CampusFlow is a responsive student dashboard for tracking course projects, progress, upcoming deadlines, and learning resources. The project is developed incrementally across the semester: Week 1 introduced Tailwind CSS, Week 2 added TypeScript and data-driven rendering, Week 3 connected validated JSON APIs, Week 4 migrated the interface to typed React components, Week 5 added state and validated local persistence, Week 6 introduced client-side routing, and Week 7 moved cancellable data loading into React.
+CampusFlow is a responsive student dashboard for tracking course projects, progress, upcoming deadlines, and learning resources. The project is developed incrementally across the semester: Week 1 introduced Tailwind CSS, Week 2 added TypeScript and data-driven rendering, Week 3 connected validated JSON APIs, Week 4 migrated the interface to typed React components, Week 5 added state and validated local persistence, Week 6 introduced client-side routing, Week 7 moved cancellable data loading into React, Week 8 added automated tests and CI, and Week 9 added safe rich-text rendering and security headers.
 
 ## Technologies
 
@@ -36,14 +36,16 @@ npm run preview
 - Responsive dashboard with course progress and statistics.
 - Dashboard, projects, project details, deadlines, and not-found pages with a shared header and footer.
 - Project detail pages use the project id in the URL; browser navigation preserves the project status filter in the query string.
+- Project details support `**bold**` text and line breaks; HTML-looking descriptions remain plain text.
 - Accessible mobile navigation and keyboard focus styles.
 - Project cards generated from typed data, with All, Active, and Done filters.
 - Upcoming deadlines generated from typed data.
 - Controlled Add a project form with inline validation, a 200-character description limit and live counter.
-- Newly added projects are kept in App state and persisted under `campusflow.week08.localProjects` through `useLocalStorage<T>`.
+- Newly added projects are kept in App state and persisted under `campusflow.week09.localProjects` through `useLocalStorage<T>`.
 - Invalid saved project data is rejected by a type guard; unavailable browser storage falls back safely.
 - Projects and deadlines load independently from `/api/projects.json` and `/api/deadlines.json` through `useFetch<T>`, with loading, error/retry, and empty states. Weather loads while the dashboard is open.
 - API responses are validated with type guards before use; all network requests are contained in `src/api.ts` and use an eight-second timeout.
+- The production preview sends a strict Content Security Policy, `X-Content-Type-Options`, and `Referrer-Policy` headers.
 - Current Riga temperature and wind are loaded from Open-Meteo. If weather is unavailable, project and deadline data remain usable.
 - The React interface uses typed components and props for API data, with local state for the menu, project filter, form fields and user-created projects.
 
@@ -64,6 +66,7 @@ npm run preview
 │   ├── index.css       # Tailwind import and small global defaults
 │   ├── project-filter.ts # Local filter union type
 │   ├── projectFilter.ts # Pure project filtering function
+│   ├── richText.tsx    # Safe description formatting
 │   ├── types.ts        # Shared domain types
 │   ├── validation.ts   # Pure project form validation
 │   ├── components/     # Shared layout, navigation, cards, sections, and tests
@@ -74,6 +77,8 @@ npm run preview
 │   └── deadlines.json  # Deadline API response
 ├── vite.config.ts      # Tailwind Vite plugin
 ├── tsconfig.json       # Strict TypeScript configuration
+├── .github/workflows/  # Week 8 test and Week 9 security workflows
+├── SECURITY.md         # Threat review, CSP, audits, token and CSRF guidance
 ├── package.json
 ├── AI_USAGE.md
 └── REFLECTION.md       # Reserved for the student's own reflection
@@ -87,6 +92,8 @@ The original weekly archives remain in the local `incoming/` directory, which is
 - `npm run typecheck` — run the TypeScript compiler without emitting files.
 - `npm run lint` — run Oxlint with React and accessibility rules.
 - `npm run build` — type-check and create a production build in `dist/`.
+- `npm test` — run the Vitest suite once; `npm run test:watch` runs it in watch mode.
+- `npm audit` — inspect known dependency advisories.
 - `npm run preview` — serve the production build locally.
 
-`npm test` runs the Vitest suite once. `npm run test:watch` runs it in watch mode during development. The root GitHub Actions workflow runs lint, the type-checking production build, and tests on pushes and pull requests.
+The root GitHub Actions workflows run lint, the type-checking production build, and tests on pushes and pull requests. The Week 9 workflow also runs `npm audit --audit-level=high`.

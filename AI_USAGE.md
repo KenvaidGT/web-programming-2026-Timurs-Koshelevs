@@ -44,6 +44,23 @@ The student should complete `REFLECTION.md` independently, as required by the as
 - The timeout is set to eight seconds. Network blocking and malformed remote JSON were not manually exercised in DevTools.
 - No personal reflection has been written; `REFLECTION.md` remains the student's work.
 
+## Week 9 — Security review
+
+### Tasks that used AI
+
+- Implemented safe description formatting for `**bold**` and line breaks with React elements, plus tests for plain text and HTML-looking input.
+- Added Content Security Policy and related response headers to the Vite preview, and an audit step to the Week 9 workflow.
+- Drafted `SECURITY.md` covering the threat review, CSP, dependency audit, and token/CSRF guidance.
+
+### Review and verification
+
+- `npm test` passed with 36 tests; `npm run lint`, `npm run build`, and `npm audit` passed with zero current advisories.
+- Temporarily installed `lodash@4.17.20`, confirmed `npm audit` reported its high severity advisories, then removed it and confirmed the audit returned to zero.
+- Verified the production preview returned the required CSP, `X-Content-Type-Options`, and `Referrer-Policy` headers.
+- The GitHub Actions workflow could not be run on GitHub because no branch was pushed.
+- The manual browser form check was not completed; the native date control did not accept input. No test project was submitted or saved.
+- No personal reflection has been written; `REFLECTION.md` remains the student's work.
+
 ## Week 4 — React and typed components
 
 ### Tasks that used AI
