@@ -7,6 +7,7 @@ CampusFlow is a responsive student dashboard for tracking course projects, progr
 - React and TypeScript (strict mode)
 - React Router for client-side navigation
 - A reusable `useFetch<T>` hook for component-owned, cancellable API requests
+- Vitest unit and component tests run with `npm test`; GitHub Actions runs lint, build, and tests
 - Vite 8
 - Tailwind CSS 4 with the official Vite plugin
 - JSON endpoints served from `public/api/` and Open-Meteo current weather
@@ -39,7 +40,7 @@ npm run preview
 - Project cards generated from typed data, with All, Active, and Done filters.
 - Upcoming deadlines generated from typed data.
 - Controlled Add a project form with inline validation, a 200-character description limit and live counter.
-- Newly added projects are kept in App state and persisted under `campusflow.week07.localProjects` through `useLocalStorage<T>`.
+- Newly added projects are kept in App state and persisted under `campusflow.week08.localProjects` through `useLocalStorage<T>`.
 - Invalid saved project data is rejected by a type guard; unavailable browser storage falls back safely.
 - Projects and deadlines load independently from `/api/projects.json` and `/api/deadlines.json` through `useFetch<T>`, with loading, error/retry, and empty states. Weather loads while the dashboard is open.
 - API responses are validated with type guards before use; all network requests are contained in `src/api.ts` and use an eight-second timeout.
@@ -57,14 +58,17 @@ npm run preview
 │   ├── categories.ts   # Typed project category options
 │   ├── guards.ts       # Runtime validation for API data
 │   ├── hooks/
+│   │   ├── useFetch.ts       # Cancellable API loading hook
 │   │   └── useLocalStorage.ts # Validated persistence hook
-│   ├── main.tsx        # API loading, router, and React root setup
+│   ├── main.tsx        # Browser router and React root setup
 │   ├── index.css       # Tailwind import and small global defaults
 │   ├── project-filter.ts # Local filter union type
+│   ├── projectFilter.ts # Pure project filtering function
 │   ├── types.ts        # Shared domain types
 │   ├── validation.ts   # Pure project form validation
-│   ├── components/     # Shared layout, navigation, cards, and sections
+│   ├── components/     # Shared layout, navigation, cards, sections, and tests
 │   ├── pages/          # Dashboard, project, deadline, and 404 pages
+│   └── *.test.ts(x)    # Unit and component tests beside source modules
 ├── public/api/
 │   ├── projects.json   # Project API response
 │   └── deadlines.json  # Deadline API response
@@ -85,4 +89,4 @@ The original weekly archives remain in the local `incoming/` directory, which is
 - `npm run build` — type-check and create a production build in `dist/`.
 - `npm run preview` — serve the production build locally.
 
-No automated test suite is configured yet. The production build, lint command, and relevant browser interactions are checked as part of the assignment workflow.
+`npm test` runs the Vitest suite once. `npm run test:watch` runs it in watch mode during development. The root GitHub Actions workflow runs lint, the type-checking production build, and tests on pushes and pull requests.

@@ -131,3 +131,21 @@ The student should complete `REFLECTION.md` independently, as required by the as
 - Confirmed `main.tsx` has one `root.render`, no API import, and no data state. The only `useEffect` calls are in `useFetch`, `Layout`, and the optional menu behavior in `Header`.
 - Confirmed `src/types.ts` and `src/guards.ts` remain unchanged; `localStorage` remains confined to `useLocalStorage`.
 - No personal reflection has been written; `REFLECTION.md` remains the student's work.
+
+## Week 8 — Automated tests and CI
+
+### Tasks that used AI
+
+- Added Vitest 4, jsdom 27, and React Testing Library dependencies, scripts, and jsdom configuration.
+- Extracted project status filtering into a pure `filterProjects` function and added tests for filter behavior.
+- Added deterministic date arithmetic through an optional reference date, then tested date boundaries and project form validation.
+- Added accessible, user-level component tests for `ProjectFilters` and `ErrorBox`, plus optional runtime project guard tests.
+- Added a root GitHub Actions workflow for lint, build, and tests. The workflow runs from the repository root to keep this a single application, as specified by the integration brief.
+
+### Review and verification
+
+- `npm test` passed with 31 tests across six files; `npm run build` and `npm run lint` passed.
+- Temporarily mutated each tested module/component in turn and confirmed its corresponding test file failed, then restored the original source.
+- The GitHub Actions workflow could not be run on GitHub because no branch was pushed. It is configured for both pushes and pull requests.
+- `daysUntil` needed a reference-date parameter because the inherited Week 6 implementation did not yet accept one as assumed in the Week 8 task.
+- No personal reflection has been written; `REFLECTION.md` remains the student's work.
