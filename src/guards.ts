@@ -21,3 +21,7 @@ export function isDeadline(value: unknown): value is Deadline {
     /^\d{4}-\d{2}-\d{2}$/.test(value.dueDate) && typeof value.time === "string" &&
     typeof value.dueLabel === "string";
 }
+
+export function isProjectList(value: unknown): value is Project[] {
+  return Array.isArray(value) && value.every(isProject);
+}
