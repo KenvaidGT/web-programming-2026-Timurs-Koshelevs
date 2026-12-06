@@ -27,6 +27,23 @@
 
 The student should complete `REFLECTION.md` independently, as required by the assignment.
 
+## Week 3 — API data and loading states
+
+### Tasks that used AI
+
+- Moved project and deadline data from TypeScript constants into JSON files served by Vite.
+- Added runtime guards, a typed API module, independent loading/error states with retry, and current weather for Riga from Open-Meteo.
+- Updated persistence to reuse the project guard and use a Week 3 storage key.
+- Reviewed the assignment requirements and updated the README.
+
+### Review and verification
+
+- `npm run build` passed with strict TypeScript checking.
+- Confirmed `fetch` is used only in `src/api.ts`; source contains no explicit `any`, TypeScript suppression directives, or type assertions.
+- Browser review showed four API projects, three deadlines, the current weather card, and working Active/Done filters.
+- The timeout is set to eight seconds. Network blocking and malformed remote JSON were not manually exercised in DevTools.
+- No personal reflection has been written; `REFLECTION.md` remains the student's work.
+
 ## Week 2 — TypeScript and data-driven dashboard
 
 ### Tasks that used AI

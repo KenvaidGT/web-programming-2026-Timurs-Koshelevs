@@ -1,0 +1,6 @@
+[
+  { "id": "responsive-portfolio", "title": "Responsive Portfolio", "description": "Create a polished portfolio with reusable components and responsive layouts.", "category": "Frontend", "status": "active", "dueDate": "2027-01-21", "progress": 72 },
+  { "id": "weather-dashboard", "title": "Weather Dashboard", "description": "Fetch remote data, handle loading states, and present forecast information clearly.", "category": "API", "status": "active", "dueDate": "2027-01-28", "progress": 45 },
+  { "id": "task-manager", "title": "Task Manager", "description": "Build a small CRUD interface with filtering, local storage, and form validation.", "category": "JavaScript", "status": "done", "dueDate": "2027-01-17", "progress": 100 },
+  { "id": "campusflow-api", "title": "CampusFlow API", "description": "Connect the dashboard to typed JSON endpoints and resilient loading states.", "category": "Design", "status": "active", "dueDate": "2027-02-04", "progress": 25 }
+]
