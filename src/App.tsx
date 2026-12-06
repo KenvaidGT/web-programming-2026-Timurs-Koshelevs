@@ -11,7 +11,7 @@ import type { LoadState, Project } from "./types";
 import { fetchDeadlines, fetchProjects } from "./api";
 import { useFetch } from "./hooks/useFetch";
 
-const STORAGE_KEY = "campusflow.week09.localProjects";
+const STORAGE_KEY = "campusflow.week10.localProjects";
 
 export function withLocalProjects(state: LoadState<Project[]>, local: Project[]): LoadState<Project[]> {
   if (state.status !== "success") return state;
@@ -39,3 +39,4 @@ export default function App() {
     </Route>
   </Routes>;
 }
+
