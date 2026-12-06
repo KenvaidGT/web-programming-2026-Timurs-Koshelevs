@@ -26,3 +26,25 @@
 ## Reflection
 
 The student should complete `REFLECTION.md` independently, as required by the assignment.
+
+## Week 2 — TypeScript and data-driven dashboard
+
+### Tasks that used AI
+
+- Migrated the existing dashboard to a strict Vite TypeScript setup.
+- Added typed project and deadline data, DOM rendering, filtering, validation, and local persistence.
+- Updated project documentation and reviewed the implementation against the Week 2 assignment requirements.
+
+### Code and configuration generated or substantially drafted with AI
+
+- TypeScript configuration, Vite configuration, and package scripts/dependencies.
+- Domain types and initial project/deadline data.
+- Safe DOM rendering, typed filters/navigation, project form validation, and guarded `localStorage` reads/writes.
+
+### Review and verification
+
+- The assignment was compared with the Week 1 dashboard and its existing behavior.
+- The production build performs a strict TypeScript check.
+- Browser checks covered inline validation, rendering an HTML-looking title as literal text, adding a project, and persistence after reload.
+- The storage type guard and `try/catch` fallback were reviewed for malformed or unavailable storage. The DevTools malformed-value interaction was not completed after the browser session reset.
+- No personal reflection has been written; `REFLECTION.md` remains for the student.
