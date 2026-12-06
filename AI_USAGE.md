@@ -27,6 +27,28 @@
 
 The student should complete `REFLECTION.md` independently, as required by the assignment.
 
+## Week 2 — TypeScript and data-driven dashboard
+
+### Tasks that used AI
+
+- Migrated the existing dashboard to a strict Vite TypeScript setup.
+- Added typed project and deadline data, DOM rendering, filtering, validation, and local persistence.
+- Updated project documentation and reviewed the implementation against the Week 2 assignment requirements.
+
+### Code and configuration generated or substantially drafted with AI
+
+- TypeScript configuration, Vite configuration, and package scripts/dependencies.
+- Domain types and initial project/deadline data.
+- Safe DOM rendering, typed filters/navigation, project form validation, and guarded `localStorage` reads/writes.
+
+### Review and verification
+
+- The assignment was compared with the Week 1 dashboard and its existing behavior.
+- The production build performs a strict TypeScript check.
+- Browser checks covered inline validation, rendering an HTML-looking title as literal text, adding a project, and persistence after reload.
+- The storage type guard and `try/catch` fallback were reviewed for malformed or unavailable storage. The DevTools malformed-value interaction was not completed after the browser session reset.
+- No personal reflection has been written; `REFLECTION.md` remains for the student.
+
 ## Week 3 — API data and loading states
 
 ### Tasks that used AI
@@ -42,23 +64,6 @@ The student should complete `REFLECTION.md` independently, as required by the as
 - Confirmed `fetch` is used only in `src/api.ts`; source contains no explicit `any`, TypeScript suppression directives, or type assertions.
 - Browser review showed four API projects, three deadlines, the current weather card, and working Active/Done filters.
 - The timeout is set to eight seconds. Network blocking and malformed remote JSON were not manually exercised in DevTools.
-- No personal reflection has been written; `REFLECTION.md` remains the student's work.
-
-## Week 9 — Security review
-
-### Tasks that used AI
-
-- Implemented safe description formatting for `**bold**` and line breaks with React elements, plus tests for plain text and HTML-looking input.
-- Added Content Security Policy and related response headers to the Vite preview, and an audit step to the Week 9 workflow.
-- Drafted `SECURITY.md` covering the threat review, CSP, dependency audit, and token/CSRF guidance.
-
-### Review and verification
-
-- `npm test` passed with 36 tests; `npm run lint`, `npm run build`, and `npm audit` passed with zero current advisories.
-- Temporarily installed `lodash@4.17.20`, confirmed `npm audit` reported its high severity advisories, then removed it and confirmed the audit returned to zero.
-- Verified the production preview returned the required CSP, `X-Content-Type-Options`, and `Referrer-Policy` headers.
-- The GitHub Actions workflow could not be run on GitHub because no branch was pushed.
-- The manual browser form check was not completed; the native date control did not accept input. No test project was submitted or saved.
 - No personal reflection has been written; `REFLECTION.md` remains the student's work.
 
 ## Week 4 — React and typed components
@@ -93,28 +98,6 @@ The student should complete `REFLECTION.md` independently, as required by the as
 - Confirmed malformed Week 5 storage falls back to the API projects, then removed the Week 5 test key; the prior Week 2 storage entry was left intact.
 - `src/types.ts` and `src/api.ts` remain unchanged from Week 4. `localStorage` calls are confined to `src/hooks/useLocalStorage.ts`; no `useEffect`, uncontrolled form access, or in-place state mutation is used.
 - Progress 100, the 201-character counter boundary, and hostile text rendering were not manually exercised. No personal reflection has been written.
-
-## Week 2 — TypeScript and data-driven dashboard
-
-### Tasks that used AI
-
-- Migrated the existing dashboard to a strict Vite TypeScript setup.
-- Added typed project and deadline data, DOM rendering, filtering, validation, and local persistence.
-- Updated project documentation and reviewed the implementation against the Week 2 assignment requirements.
-
-### Code and configuration generated or substantially drafted with AI
-
-- TypeScript configuration, Vite configuration, and package scripts/dependencies.
-- Domain types and initial project/deadline data.
-- Safe DOM rendering, typed filters/navigation, project form validation, and guarded `localStorage` reads/writes.
-
-### Review and verification
-
-- The assignment was compared with the Week 1 dashboard and its existing behavior.
-- The production build performs a strict TypeScript check.
-- Browser checks covered inline validation, rendering an HTML-looking title as literal text, adding a project, and persistence after reload.
-- The storage type guard and `try/catch` fallback were reviewed for malformed or unavailable storage. The DevTools malformed-value interaction was not completed after the browser session reset.
-- No personal reflection has been written; `REFLECTION.md` remains for the student.
 
 ## Week 6 — Client-side routing
 
@@ -166,3 +149,39 @@ The student should complete `REFLECTION.md` independently, as required by the as
 - The GitHub Actions workflow could not be run on GitHub because no branch was pushed. It is configured for both pushes and pull requests.
 - `daysUntil` needed a reference-date parameter because the inherited Week 6 implementation did not yet accept one as assumed in the Week 8 task.
 - No personal reflection has been written; `REFLECTION.md` remains the student's work.
+
+## Week 9 — Security review
+
+### Tasks that used AI
+
+- Implemented safe description formatting for `**bold**` and line breaks with React elements, plus tests for plain text and HTML-looking input.
+- Added Content Security Policy and related response headers to the Vite preview, and an audit step to the Week 9 workflow.
+- Drafted `SECURITY.md` covering the threat review, CSP, dependency audit, and token/CSRF guidance.
+
+### Review and verification
+
+- `npm test` passed with 36 tests; `npm run lint`, `npm run build`, and `npm audit` passed with zero current advisories.
+- Temporarily installed `lodash@4.17.20`, confirmed `npm audit` reported its high severity advisories, then removed it and confirmed the audit returned to zero.
+- Verified the production preview returned the required CSP, `X-Content-Type-Options`, and `Referrer-Policy` headers.
+- The GitHub Actions workflow could not be run on GitHub because no branch was pushed.
+- The manual browser form check was not completed; the native date control did not accept input. No test project was submitted or saved.
+- No personal reflection has been written; `REFLECTION.md` remains the student's work.
+
+## Week 10 — Privacy by design
+
+### Tasks that used AI
+
+- Added a browser-storage inventory, export, and CampusFlow-only deletion helpers with unit tests.
+- Made the weather card require an explicit choice before calling Open-Meteo, with a saved and revocable consent preference.
+- Added the `/privacy` notice and key inventory page, a confirmed delete flow, a footer link, and the `PRIVACY.md` inventory.
+- Updated the root workflow to run dependency audit, lint, build, and tests for the single root application.
+
+### Review and verification
+
+- `npm run lint`, `npm run build`, and `npm test` passed; the test suite has 48 tests across eleven files.
+- The weather component tests confirm there is no fetch without consent, opt-in calls the mocked fetch, and turning it off returns to the opt-in state. The browser Network panel also showed no Open-Meteo request on Dashboard before consent.
+- The privacy tests cover old CampusFlow keys, UTF-8 byte sizes, stable key snapshots during deletion, export timestamps, malformed JSON, and leaving another app's key untouched. A temporary index-shifting deletion mutation failed the delete test. A separate mutation that reversed app-state clearing and storage deletion left the current project key as `[]`, which failed the App deletion test. Both mutations were restored.
+- Browser review confirmed `/privacy` and its title render, the current `localhost:5173` storage was empty at inspection time, and the separate `127.0.0.1:5173` origin contained an older Week 2 entry. That existing browser data was left untouched.
+- The real weather consent button was not activated in the browser, so no profile IP address was sent to Open-Meteo during verification; the opt-in path is covered with a mocked request.
+- The Week 10 GitHub Actions workflow cannot be run on GitHub until a branch is pushed. No push or PR was made.
+- No personal reflection has been written; `REFLECTION.md` remains for the student.

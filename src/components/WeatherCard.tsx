@@ -10,10 +10,10 @@ export const WEATHER_CONSENT_KEY = "campusflow.week10.weatherConsent";
 const smallButton = "mt-2 rounded-lg border border-slate-200 px-2.5 py-1 text-[11px] font-bold text-slate-800 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-violet-600";
 
 interface WeatherCardProps {
-  index?: string;
+  index: string;
 }
 
-function WeatherCard({ index = "04" }: WeatherCardProps) {
+function WeatherCard({ index }: WeatherCardProps) {
   const [consent, setConsent] = useLocalStorage<boolean>(WEATHER_CONSENT_KEY, false, isBoolean);
 
   if (!consent) {

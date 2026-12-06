@@ -8,7 +8,6 @@ jobs:
   check:
     runs-on: ubuntu-latest
 
-
     steps:
       - name: Get the code
         uses: actions/checkout@v7
